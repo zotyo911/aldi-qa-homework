@@ -30,6 +30,7 @@ export default defineConfig({
       testDir: './tests/ui',
 
       use: {
+        testIdAttribute: 'data-test',
         ...devices['Desktop Chrome'],
         baseURL: process.env.UI_BASE_URL ||
           'https://practicesoftwaretesting.com',
