@@ -1,0 +1,12 @@
+node_modules
+playwright-report
+test-results
+.git
+.env
+.env.*
+playwright-report-docker/
+playwright-report-local/
+test-results-docker/
+blob-report/
+playwright/.cache/
+playwright/.auth/
