@@ -71,8 +71,8 @@ test.describe('Task Management API', () => {
     taskId = task.id;
 
     const payload = {
-      ...taskData.update,
-      title: `${task.payload.title} - Updated`
+        ...taskData.update,
+        title: `${taskData.update.title} - ${randomUUID()}`
     };
 
     const response = await request.put(`${endpoint}/${taskId}`, {
