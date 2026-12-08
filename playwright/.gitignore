@@ -13,3 +13,4 @@ node_modules/
 playwright-report-docker/
 playwright-report-local/
 test-results-docker/
+playwright-report-ci/
