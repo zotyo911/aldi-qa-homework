@@ -1,0 +1,12 @@
+{
+  "create": {
+    "userId": 1,
+    "title": "ALDI QA Automation Test",
+    "completed": false
+  },
+  "update": {
+    "userId": 1,
+    "title": "ALDI QA Automation Test - Updated",
+    "completed": true
+  }
+}

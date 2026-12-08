@@ -46,7 +46,7 @@ export default defineConfig({
       testDir: './tests/api',
 
       use: {
-        baseURL: process.env.API_BASE_URL,
+        baseURL: process.env.API_BASE_URL || 'https://api.apimocker.com',
       },
     },
   ],
