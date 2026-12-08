@@ -1,0 +1,80 @@
+
+name: QA Automation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    name: Playwright UI and API Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Playwright Docker image
+        run: docker build -t aldi-qa-playwright:ci ./playwright
+
+      - name: Run Playwright tests
+        run: |
+          docker run \
+            --name playwright-ci \
+            --init \
+            --ipc=host \
+            -e CI=true \
+            aldi-qa-playwright:ci
+
+      - name: Collect Playwright HTML report
+        if: always()
+        run: |
+          docker cp playwright-ci:/app/playwright-report ./playwright-report
+
+      - name: Upload Playwright HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Remove Docker container
+        if: always()
+        run: docker rm -f playwright-ci
+
+  selenium:
+    name: Selenium JUnit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: selenium/pom.xml
+
+      - name: Run Selenium tests
+        working-directory: selenium
+        run: mvn -B clean test
+
+      - name: Upload Selenium test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-junit-results
+          path: selenium/target/surefire-reports/
+          retention-days: 14
