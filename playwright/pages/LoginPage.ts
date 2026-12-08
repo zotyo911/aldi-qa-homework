@@ -30,6 +30,14 @@ export class LoginPage extends BasePage {
   return this.page.getByTestId('forgot-password-link');
   }
 
+  get emailError(): Locator {
+    return this.page.getByTestId('email-error');
+  }
+
+  get passwordError(): Locator {
+    return this.page.getByTestId('password-error');
+  }
+
   // Actions
   async login(email: string, password: string): Promise<void> {
     await this.emailInput.fill(email);

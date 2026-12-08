@@ -8,9 +8,15 @@ export abstract class BasePage {
   async goto(): Promise<void> {
     await this.page.goto(this.url);
   }
+
   abstract get url(): string;
+  
   // Common elements across all pages
   get signIn(): Locator {
     return this.page.getByTestId('nav-sign-in');
-}
+  }
+
+  get accountMenu(): Locator {
+    return this.page.getByTestId('nav-menu');
+  } 
 }

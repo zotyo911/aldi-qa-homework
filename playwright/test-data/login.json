@@ -1,10 +1,14 @@
 {
-  "valid": {
-    "email": "customer@practicesoftwaretesting.com",
-    "password": "welcome01"
-  },
-  "invalid": {
-    "email": "customer@practicesoftwaretesting.com",
-    "password": "welcome00"
-  }
+    "valid": {
+        "email": "customer@practicesoftwaretesting.com",
+        "password": "welcome01",
+        "fullName": "Jane Doe"
+    },
+    "invalid": {
+        "email": "nonexistent@example.com",
+        "password": "welcome00"
+    },
+    "malformed": {
+        "email": "invalid-email"
+    }
 }
