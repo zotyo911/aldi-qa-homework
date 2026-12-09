@@ -100,10 +100,34 @@ The Selenium test is executed in a dedicated GitHub Actions job using Ubuntu, Ja
 
 Test reports are uploaded as workflow artifacts.
 
-The Selenium test passed during local execution and the initial GitHub Actions execution.
+The Selenium test passed during the initial local execution and subsequent GitHub Actions executions.
 
 ## Future Improvements
 
 For a larger Selenium test suite, page objects, externalized test data, centralized browser configuration and reusable test fixtures could be introduced.
+
+## Known Limitations
+
+### Windows Smart App Control
+
+During the final local regression test on Windows 11,
+Smart App Control blocked the execution of the Chrome
+for Testing binary downloaded by Selenium Manager.
+
+This resulted in a `SessionNotCreatedException` before
+the actual test execution could begin.
+
+The root cause was confirmed by launching the browser
+binary directly and examining the Windows Code Integrity
+event logs (Event IDs 3077, 3033 and 3118).
+
+The same Selenium test executed successfully in GitHub
+Actions on Ubuntu without any source code modifications.
+
+Windows security settings were intentionally left unchanged.
+
+If this issue occurs during local execution, using an
+approved Chrome installation or running the test in
+GitHub Actions is recommended.
 
 [Project Overview](../README.md)
