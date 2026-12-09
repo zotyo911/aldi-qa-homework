@@ -10,3 +10,4 @@ test-results-docker/
 blob-report/
 playwright/.cache/
 playwright/.auth/
+playwright-report-ci/

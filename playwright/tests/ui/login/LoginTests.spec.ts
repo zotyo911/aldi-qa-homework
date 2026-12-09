@@ -28,6 +28,7 @@ test.describe('Login', () => {
     await loginPage.goto();
     await loginPage.login(loginData.malformed.email, loginData.valid.password);
 
+    await expect(loginPage.emailError).toBeVisible();
     await expect(loginPage.emailError).toHaveText('Email format is invalid');
     await expect(page).toHaveURL(/\/auth\/login\/?$/);
   });
@@ -37,7 +38,9 @@ test.describe('Login', () => {
     await loginPage.goto();
     await loginPage.login('', '');
 
+    await expect(loginPage.emailError).toBeVisible();
     await expect(loginPage.emailError).toHaveText('Email is required');
+    await expect(loginPage.passwordError).toBeVisible();
     await expect(loginPage.passwordError).toHaveText('Password is required');
     await expect(page).toHaveURL(/\/auth\/login\/?$/);
   });
@@ -47,6 +50,7 @@ test.describe('Login', () => {
     await loginPage.goto();
     await loginPage.login(loginData.valid.email, '');
     
+    await expect(loginPage.passwordError).toBeVisible();
     await expect(loginPage.passwordError).toHaveText('Password is required');
     await expect(page).toHaveURL(/\/auth\/login\/?$/);
   });
@@ -56,6 +60,7 @@ test.describe('Login', () => {
     await loginPage.goto();
     await loginPage.login('', loginData.valid.password);
 
+    await expect(loginPage.emailError).toBeVisible();
     await expect(loginPage.emailError).toHaveText('Email is required');
     await expect(page).toHaveURL(/\/auth\/login\/?$/);
   });

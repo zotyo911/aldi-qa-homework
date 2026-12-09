@@ -30,7 +30,8 @@ playwright/
 
 For local execution:
 
-- Node.js and npm
+- Node.js 20 or later (supported LTS version recommended)
+- npm
 - Git
 - Chromium installed through Playwright for UI execution
 
@@ -166,7 +167,7 @@ After execution:
 docker cp aldi-playwright-tests:/app/playwright-report ./playwright-report-docker
 ```
 
-Open the extracted report:
+Open the extracted report (requires Node.js and npm on the host machine):
 
 ```bash
 npx playwright show-report playwright-report-docker

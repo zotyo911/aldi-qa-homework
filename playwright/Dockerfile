@@ -10,4 +10,4 @@ COPY . .
 
 ENV CI=true
 
-CMD ["npx", "playwright", "test", "--workers=2"]
+CMD ["npx", "playwright", "test"]
