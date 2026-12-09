@@ -15,7 +15,8 @@ The assignment refers to the "Add to Shopping List" functionality. On the tested
 
 ## Deliverables
 
-- [Manual Test Cases and Bug Report](testcase_bugreport_eng.xlsx)
+- [Manual Test Cases and Bug Report – View online (Google Sheets)](https://docs.google.com/spreadsheets/d/1lNdMIpdCFZsUhAR8Kvm0kkMcqyv7aKas/edit?usp=sharing&ouid=100142972014107014188&rtpof=true&sd=true)
+- [Manual Test Cases and Bug Report – Download Excel file](testcase_bugreport_eng.xlsx)
 - [Defect Evidence](evidence/)
 
 The Excel workbook contains two worksheets:
