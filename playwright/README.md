@@ -189,8 +189,16 @@ The report is uploaded as a workflow artifact, including when test execution fai
 
 Containerization ensures a consistent test runtime but does not guarantee the availability or stability of external applications.
 
-The public UI demonstration environment may trigger security verification challenges when accessed from cloud-based CI runners.
+The following limitations have been observed during test execution:
 
-A dedicated test environment is recommended for reliable automated execution.
+- Human verification challenges when accessing the public Toolshop demo application from GitHub-hosted CI runners.
+- Shared demo account lockout due to multiple failed login attempts.
+- Intermittent page-loading issues in the public demo environment.
+
+All 12 Playwright tests have successfully passed during earlier local and Docker executions when the demo account was available and the application was operating normally.
+
+A dedicated test environment with controlled test data and dedicated test accounts is recommended for reliable and repeatable automated execution.
+
+Detailed execution results and failure analysis are available in the [Project Overview](../README.md).
 
 [Project Overview](../README.md)

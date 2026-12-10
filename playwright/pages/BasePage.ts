@@ -1,22 +1,23 @@
 import { Page, Locator } from '@playwright/test';
+
 export abstract class BasePage {
-  protected readonly page: Page;
-  constructor(page: Page) {
-    this.page = page;
-  } 
+    protected readonly page: Page;
+    abstract get url(): string;
 
-  async goto(): Promise<void> {
-    await this.page.goto(this.url);
-  }
+    constructor(page: Page) {
+        this.page = page;
+    }
 
-  abstract get url(): string;
-  
-  // Common elements across all pages
-  get signIn(): Locator {
-    return this.page.getByTestId('nav-sign-in');
-  }
+    async goto(): Promise<void> {
+        await this.page.goto(this.url);
+    }
 
-  get accountMenu(): Locator {
-    return this.page.getByTestId('nav-menu');
-  } 
+    // Common elements across all pages
+    get signIn(): Locator {
+        return this.page.getByTestId('nav-sign-in');
+    }
+
+    get accountMenu(): Locator {
+        return this.page.getByTestId('nav-menu');
+    }
 }

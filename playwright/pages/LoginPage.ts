@@ -1,5 +1,6 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
+
 export class LoginPage extends BasePage {
   constructor(page: Page) {
     super(page);
@@ -23,11 +24,11 @@ export class LoginPage extends BasePage {
   }
 
   get errorMessage(): Locator {
-  return this.page.getByTestId('login-error');
+    return this.page.getByTestId('login-error');
   }
 
   get forgotPasswordLink(): Locator {
-  return this.page.getByTestId('forgot-password-link');
+    return this.page.getByTestId('forgot-password-link');
   }
 
   get emailError(): Locator {

@@ -55,9 +55,13 @@ Assertions remain in the test specification to keep test expectations separate f
 
 ### Test Independence
 
-Each test starts with its own browser page and navigates to the login page independently.
+Each test starts with its own isolated browser context and navigates to the login page independently.
 
-Tests do not depend on the execution order or the result of another test.
+Tests are designed to run independently without an explicit execution order.
+
+However, TC01 and TC02 use the same publicly available demo account. Therefore, the shared server-side account state may affect their execution.
+
+In a controlled test environment, dedicated test accounts and account reset mechanisms would provide better test data isolation.
 
 ### Assertions
 
@@ -107,18 +111,52 @@ npx playwright show-report
 
 ## Known Limitations
 
-The public demonstration application may display human verification challenges when accessed from GitHub-hosted CI runners.
+### Human Verification in CI
 
-During the initial CI executions, TC01 failed because the expected account page content was replaced by a human verification challenge.
+The public Toolshop demonstration application may display human verification challenges when accessed from GitHub-hosted CI runners.
 
-Intermittent page-loading issues were also observed in TC03 and TC05 during the first CI execution. Both tests passed on retry and during the second execution without test code changes.
+TC01 has consistently failed during the observed CI executions. Human verification challenges were confirmed during the investigation of earlier failures.
 
-The exact cause of the intermittent loading issues has not been confirmed.
+The security verification mechanism has not been bypassed, and the original test assertions have been retained.
 
-Screenshots, videos and Playwright traces were used to investigate these failures.
+### Shared Demo Account Availability
 
-The security verification mechanism has not been bypassed, and the original assertions remain unchanged.
+The application provides a publicly accessible, shared demonstration account.
 
-A controlled test environment is recommended for stable CI execution.
+During subsequent local execution, the demo account was found to be locked due to too many failed login attempts.
+
+This condition may affect the following test cases:
+
+- TC01 – Successful login with valid credentials.
+- TC02 – Login with an invalid password.
+
+When the account is locked, the application may return a different authentication response from the expected behavior.
+
+The account state cannot be fully controlled by the test automation framework because the account is shared among users of the public demonstration environment.
+
+All eight UI tests have successfully passed during earlier local and Docker executions when the demo account was available and the application was operating normally.
+
+### Intermittent Page-Loading Issues
+
+Intermittent page-loading issues were observed in TC03 and TC05 during the first CI execution.
+
+Both tests passed on retry and during subsequent CI executions.
+
+The exact cause of these intermittent loading issues has not been confirmed.
+
+### Failure Analysis
+
+Screenshots, videos, Playwright traces and manual verification were used to investigate the observed failures.
+
+### Recommendations
+
+For reliable and repeatable automated test execution, the following are recommended:
+
+- A dedicated and controlled test environment.
+- Dedicated test accounts.
+- Predictable account states and account reset mechanisms.
+- A security configuration that explicitly supports authorized automated testing.
+
+Detailed execution results are available in the [Project Overview](../../../README.md).
 
 [Back to Playwright Framework](../../README.md) | [Project Overview](../../../README.md)

@@ -48,17 +48,26 @@ aldi-qa-homework/
 
 ## Execution Results
 
-All 13 automated tests passed during local execution. The 12 Playwright tests also passed during local Docker execution.
+All 13 automated tests passed during earlier local executions. All 12 Playwright tests also passed during local Docker execution.
 
-The following results were observed during the initial GitHub Actions executions:
+The following table summarizes selected execution results:
 
 | Execution | Passed | Flaky | Failed |
 |---|---:|---:|---:|
+| Playwright – Local execution | 12 | 0 | 0 |
 | Playwright – Local Docker | 12 | 0 | 0 |
 | Playwright – Initial CI run | 9 | 2 | 1 |
 | Playwright – Second CI run | 11 | 0 | 1 |
 | Playwright – Third CI run | 11 | 0 | 1 |
-| Selenium – Initial CI run | 1 | 0 | 0 |
+| Playwright – Subsequent CI run | 11 | 0 | 1 |
+| Playwright – Local Docker (account locked) | 10 | 0 | 2 |
+| Selenium – Local execution (initial) | 1 | 0 | 0 |
+| Selenium – Latest verified CI run | 1 | 0 | 0 |
+| Playwright – Final local Docker regression (2026-12-10) | 12 | 0 | 0 |
+
+Execution results may vary due to the availability and current state of the public demo environments.
+
+All 12 Playwright tests have successfully passed locally when the demo account was available and the application was operating normally.
 
 ## Continuous Integration
 
@@ -75,13 +84,50 @@ Test reports are uploaded as workflow artifacts, including when tests fail.
 
 ## Known Limitations
 
+### Human Verification in CI
+
 The public Toolshop demo application may display human verification challenges when accessed from GitHub-hosted CI runners.
 
-During all three CI executions, the successful login test was prevented from completing by this security verification mechanism. Two intermittent page-loading issues were also observed during the first execution but did not recur during the second execution.
+The positive login test (TC01) has consistently failed during the observed CI executions. Human verification challenges were confirmed during failure analysis of earlier CI runs.
 
-The original assertions have been retained, and the security mechanism has not been bypassed.
+Two intermittent page-loading failures were also observed during the initial CI execution. Both tests passed on retry.
 
-A dedicated, controlled test environment is recommended for reliable continuous integration.
+### Shared Demo Account Availability
+
+The Toolshop application provides a publicly accessible, shared demo account.
+
+During subsequent local execution, the demo account was found to be locked due to too many failed login attempts.
+
+This condition may affect the following test cases:
+
+- TC01 – Successful login with valid credentials.
+- TC02 – Login with an invalid password.
+
+When the account is locked, the application may return a different response from the expected authentication behavior.
+
+Since the application is a shared public demo environment, account availability and application state cannot be fully controlled by the test automation framework.
+
+Successful local and Docker executions have been demonstrated when the demo account was available.
+
+### Windows Smart App Control
+
+During the final local Selenium regression execution, Windows Smart App Control blocked the Chrome for Testing binary downloaded by Selenium Manager.
+
+The same Selenium test passed in GitHub Actions on Ubuntu without source code modifications.
+
+Further technical details are available in the [Selenium documentation](selenium/README.md).
+
+### Recommendations
+
+For reliable and repeatable automated test execution in a production-grade automation framework, the following are recommended:
+
+- A dedicated and controlled test environment.
+- Dedicated test accounts with predictable account states.
+- Controlled test data and account reset mechanisms.
+- An approved browser installation.
+- Coordination with application security teams regarding automated test execution.
+
+Security mechanisms have not been bypassed, and test failures remain visible in the execution reports.
 
 ## Future Improvements
 
